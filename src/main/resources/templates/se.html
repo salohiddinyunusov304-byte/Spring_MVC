@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+    <h1>Welcome, <span th:text="${fullName}"></span></h1>
+    <h1 th:text="#{welcome.user}"></h1>
+    <h1 th:text="#{welcome.admin}"></h1>
+    <h1 th:utext="#{welcome.admin.html}"></h1>
+
+    <br>
+    <ul>
+        <li>Id Name: <span th:text="${user.id}"></span></li>
+        <li>First Name: <span th:text="${user.firstName}"></span></li>
+        <li>Last Name: <span th:text="${user.lastName}"></span></li>
+        <li>Age: <span th:text="${user.age}"></span></li>
+    </ul>
+
+    <ul th:object="${user}">
+        <li>Id Name: <span th:text="*{id}"></span></li>
+        <li>First Name: <span th:text="*{firstName}"></span></li>
+        <li>Last Name: <span th:text="*{lastName}"></span></li>
+        <li>Age: <span th:text="*{age}"></span></li>
+    </ul>
+
+    <br>
+    <a th:href="@{/text/{id}/{userid}/page(id=100, userid=${user.id})}">Go to text page</a>
+</body>
+</html>
