@@ -1,5 +1,6 @@
 package org.example.controller;
 
+import org.example.dto.UserCreator;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.ModelAndView;
@@ -29,8 +30,15 @@ public class HomeController {
        return model;
     }
 
-    @PostMapping("/post/home")
-    public String post(){
-        return "<h1>Hello Page!</h1>";
+    @PostMapping("/usercreator")
+    public ModelAndView post(
+            @RequestBody UserCreator creator
+            ){
+        ModelAndView model = new ModelAndView();
+        model.setViewName("user");
+        model.addObject("firstName", creator.firstName());
+        model.addObject("lastName", creator.lastName());
+        model.addObject("age", creator.age() == null ? "18" : creator.age());
+        return model;
     }
 }
